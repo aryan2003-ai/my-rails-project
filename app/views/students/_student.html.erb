@@ -1,0 +1,23 @@
+<div id="<%= dom_id student %>" class="student-card">
+  <div class="student-card__body">
+    <div class="student-card__field">
+      <span class="field-label">Name</span>
+      <strong><%= student.name %></strong>
+    </div>
+
+    <div class="student-card__field">
+      <span class="field-label">Email</span>
+      <span><%= student.email %></span>
+    </div>
+
+    <div class="student-card__field">
+      <span class="field-label">Course</span>
+      <span><%= student.course %></span>
+    </div>
+  </div>
+
+  <div class="student-card__actions">
+    <%= link_to "View", student, class: "button button-secondary" %>
+    <%= link_to "Edit", edit_student_path(student), class: "button button-outline" %>
+  </div>
+</div>

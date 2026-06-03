@@ -1,0 +1,33 @@
+<%= form_with(model: student, class: "student-form") do |form| %>
+  <% if student.errors.any? %>
+    <div class="form-errors">
+      <h2><%= pluralize(student.errors.count, "error") %> prohibited this student from being saved:</h2>
+
+      <ul>
+        <% student.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :course, class: "form-label" %>
+    <%= form.text_field :course, class: "form-input" %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "button button-primary" %>
+    <%= link_to "Cancel", students_path, class: "button button-outline" %>
+  </div>
+<% end %>
